@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChatFlow - Real-time Chat</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="login-screen" class="login-container">
+        <div class="login-card">
+            <div class="logo">
+                <i class="fas fa-comments"></i>
+                <h1>ChatFlow</h1>
+            </div>
+            <p class="subtitle">Connect and chat with people around the world</p>
+            
+            <form id="login-form" class="login-form">
+                <div class="input-group">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="username" placeholder="Enter your username" required maxlength="20">
+                </div>
+                
+                <div class="avatar-selection">
+                    <p>Choose your avatar:</p>
+                    <div class="avatar-grid">
+                        <div class="avatar-option selected" data-avatar="👨‍💻">👨‍💻</div>
+                        <div class="avatar-option" data-avatar="👩‍💻">👩‍💻</div>
+                        <div class="avatar-option" data-avatar="🦸‍♂️">🦸‍♂️</div>
+                        <div class="avatar-option" data-avatar="🦸‍♀️">🦸‍♀️</div>
+                        <div class="avatar-option" data-avatar="🧑‍🎨">🧑‍🎨</div>
+                        <div class="avatar-option" data-avatar="👩‍🎨">👩‍🎨</div>
+                        <div class="avatar-option" data-avatar="🧑‍🚀">🧑‍🚀</div>
+                        <div class="avatar-option" data-avatar="👩‍🚀">👩‍🚀</div>
+                    </div>
+                </div>
+                
+                <button type="submit" class="join-btn">
+                    <i class="fas fa-rocket"></i>
+                    Join Chat
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Chat Screen -->
+    <div id="chat-screen" class="chat-container hidden">
+        <!-- Header -->
+        <header class="chat-header">
+            <div class="header-left">
+                <div class="logo-small">
+                    <i class="fas fa-comments"></i>
+                    <span>ChatFlow</span>
+                </div>
+            </div>
+            <div class="header-center">
+                <h2>Global Chat</h2>
+                <span class="online-count">
+                    <i class="fas fa-circle online-indicator"></i>
+                    <span id="online-count">0</span> online
+                </span>
+            </div>
+            <div class="header-right">
+                <button id="users-toggle" class="users-btn">
+                    <i class="fas fa-users"></i>
+                    <span class="users-count">0</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Chat Area -->
+        <div class="chat-main">
+            <!-- Users Sidebar -->
+            <aside id="users-sidebar" class="users-sidebar">
+                <div class="sidebar-header">
+                    <h3><i class="fas fa-users"></i> Online Users</h3>
+                    <button id="close-sidebar" class="close-btn">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div id="users-list" class="users-list">
+                    <!-- Users will be populated here -->
+                </div>
+            </aside>
+
+            <!-- Chat Content -->
+            <div class="chat-content">
+                <!-- Messages Area -->
+                <div id="messages-container" class="messages-container">
+                    <div class="welcome-message">
+                        <i class="fas fa-comments"></i>
+                        <h3>Welcome to ChatFlow!</h3>
+                        <p>Start chatting with people from around the world</p>
+                    </div>
+                </div>
+
+                <!-- Typing Indicator -->
+                <div id="typing-indicator" class="typing-indicator hidden">
+                    <div class="typing-dots">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                    <span class="typing-text"></span>
+                </div>
+
+                <!-- Message Input -->
+                <div class="message-input-container">
+                    <form id="message-form" class="message-form">
+                        <div class="input-wrapper">
+                            <input type="text" id="message-input" placeholder="Type your message..." maxlength="500" autocomplete="off">
+                            <button type="submit" id="send-btn" class="send-btn">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Sound -->
+    <audio id="notification-sound" preload="auto">
+        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+Dt1n0vBSZ+zPDdlUELElyx5+ehUBELTKXh7rd3JQIiZr3t54NRFAO+2+bm2YxHFBFnvOzqu2EhBjOM1+zK+kUQVGPa7tJx5wggpNrp7YhDE0nNsPCqZjQAgKVapiUJCyI=" type="audio/wav">
+    </audio>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

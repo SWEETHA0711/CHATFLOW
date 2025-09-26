@@ -1,0 +1,17 @@
+{
+  "name": "chatflow-realtime-chat",
+  "version": "1.0.0",
+  "description": "A real-time chat application with Socket.IO",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": ["chat", "realtime", "socketio", "nodejs"],
+  "author": "ChatFlow",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "socket.io": "^4.7.4"
+  }
+}
